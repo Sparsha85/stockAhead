@@ -1,0 +1,9 @@
+{
+  "name": "stockahead",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first stock outlook app with ticker autocomplete and forecast guidance.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

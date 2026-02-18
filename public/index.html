@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockAhead Forecast Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <p class="eyebrow">StockAhead</p>
+        <h1>Predict 3, 6, 9 &amp; 12 month stock targets</h1>
+        <p class="subhead">
+          Search any ticker, select the exact listing, then run a forecast using trend, volatility,
+          benchmark regime, and news-sentiment factors.
+        </p>
+      </header>
+
+      <main class="content">
+        <section class="panel search-panel">
+          <label class="field-label" for="tickerInput">Ticker Search</label>
+          <div class="search-wrap">
+            <input
+              id="tickerInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Type ticker or company name (AAPL, RELIANCE.NS, 7203.T, ^N225)"
+            />
+            <button id="clearBtn" class="clear-btn" type="button" aria-label="Clear ticker">
+              Clear
+            </button>
+          </div>
+          <div id="marketFilters" class="market-filters" aria-label="Market filter">
+            <button type="button" class="market-chip active" data-market="ALL">All Markets</button>
+            <button type="button" class="market-chip" data-market="US">US</button>
+            <button type="button" class="market-chip" data-market="EUROPE">Europe</button>
+            <button type="button" class="market-chip" data-market="INDIA">India</button>
+            <button type="button" class="market-chip" data-market="JAPAN">Japan</button>
+          </div>
+          <ul id="suggestions" class="suggestions" role="listbox" aria-label="Ticker options"></ul>
+          <div class="search-footer">
+            <p id="selectedTicker" class="selected-ticker">No ticker selected</p>
+            <button id="forecastBtn" class="forecast-btn" type="button" disabled>
+              Scan &amp; Forecast
+            </button>
+          </div>
+          <p class="microcopy">
+            You must select one symbol from the list before forecasting.
+          </p>
+        </section>
+
+        <section id="statusBanner" class="status-banner hidden"></section>
+
+        <section id="results" class="results hidden">
+          <article class="panel spotlight">
+            <div class="spotlight-left">
+              <p id="assetName" class="asset-name">-</p>
+              <p id="assetMeta" class="asset-meta">-</p>
+            </div>
+            <div class="spotlight-right">
+              <p id="spotPrice" class="spot-price">-</p>
+              <p id="spotAsOf" class="spot-asof">-</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Forward Price Map</h2>
+            </div>
+            <div id="predictionGrid" class="prediction-grid"></div>
+          </article>
+
+          <article class="panel advice-panel">
+            <div class="panel-head">
+              <h2>Action Recommendation</h2>
+              <span id="adviceBadge" class="advice-badge">-</span>
+            </div>
+            <p id="adviceText" class="advice-text">-</p>
+            <div id="executionPlan" class="execution-plan"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2>Model Factor Scores</h2>
+            </div>
+            <div id="factorList" class="factor-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <h2>News Snapshot</h2>
+            </div>
+            <div id="newsList" class="news-list"></div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        Forecasts are probabilistic estimates, not financial advice.
+      </footer>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
