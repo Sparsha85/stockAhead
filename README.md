@@ -22,6 +22,17 @@ Then open [http://localhost:4173](http://localhost:4173).
 npm start
 ```
 
+## Deploy On Vercel
+
+- This repo now includes Vercel Serverless API routes:
+  - `/api/search`
+  - `/api/analyze`
+- `vercel.json` routes static UI from `public/` and API from `api/`.
+- In Vercel Project Settings:
+  - Build Command: leave empty
+  - Output Directory: leave empty (do **not** set to `public`)
+  - Node.js Runtime: 20.x (or newer supported by Vercel)
+
 ## Notes
 
 - Live data is pulled from Yahoo Finance endpoints at runtime.
